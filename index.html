@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result System</title>
+    <style>
+        body {
+            background-color: lightblue;
+            text-align: center;
+            font-family: Arial;
+        }
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Result System</h2>
+
+    <input type="text" id="name"
+    placeholder="Enter your name"><br>
+
+    <button onclick="showResult()">Check Result</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function showResult() {
+
+    let name = document.getElementById("name").value;
+
+    if (name == "") {
+        alert("Please enter your name");
+    }
+    else if (name.toLowerCase() == "hana") {
+
+        document.getElementById("result").innerHTML =
+        "Student Name: Hana <br><br>" +
+        "English: 85 <br>" +
+        "Mathematics: 90 <br>" +
+        "Physics: 75 <br><br>" +
+        "Total: 250 <br>" +
+        "Average: 83.33 <br>" +
+        "Grade: A";
+    }
+    else {
+        document.getElementById("result").innerHTML =
+        "Student not found!";
+    }
+}
+</script>
+
+</body>
+</html>
+
