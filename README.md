@@ -1,3 +1,5 @@
+
+<!DOCTYPE html>
 <html>
 <head>
     <title>Student Grade Calculator</title>
@@ -6,74 +8,40 @@
 
     <h1>Student Grade Calculator</h1>
 
-    <div id="loginPage">
+    <div id="login">
         <h2>Student Login</h2>
-        <input type="text" id="name" placeholder="Enter student name">
+        <input id="name" placeholder="Enter student name">
         <button onclick="login()">Login</button>
     </div>
-    </body>
-    </html>
-//LOGIN
+
+    <div id="result"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+let students = {
+    Lucky: {average: 95, grade: "A", gpa: 4.0, result: "Excellent"},
+    Sarah: {average: 85, grade: "B", gpa: 3.0, result: "Very Good"},
+    Michael: {average: 75, grade: "C", gpa: 2.0, result: "Good"}
+};
+
 function login() {
     let name = document.getElementById("name").value.trim();
 
-    if (name === "") {
-        alert("Please enter your name!");
-        return;
-    }
+    let student = students[name];
 
-    document.getElementById("student").textContent = name;
-    document.getElementById("loginPage").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
+    if (student) {
+        document.getElementById("login").style.display = "none";
 
-    calculate();
-}
-// CALCULATE RESULTS
-function calculate() {
-    let inputs = document.querySelectorAll(".score");
-    let scores = [];
-
-    for (let input of inputs) {
-        let score = Number(input.value);
-
-        if (input.value.trim() === "" || !Number.isFinite(score) || score < 0 || score > 100) {
-            alert("Enter valid scores between 0 and 100!");
-            return;
-        }
-
-        scores.push(score);
-    }
-
-    let total = scores.reduce((sum, score) => sum + score, 0);
-    let average = total / scores.length;
-
-    let grade, gpa;
-
-    if (average >= 90) {
-        grade = "A";
-        gpa = 4.0;
-    } else if (average >= 80) {
-        grade = "B";
-        gpa = 3.0;
-    } else if (average >= 70) {
-        grade = "C";
-        gpa = 2.0;
-    } else if (average >= 60) {
-        grade = "D";
-        gpa = 1.0;
+        document.getElementById("result").innerHTML =
+            "<h2>Welcome " + name + "</h2>" +
+            "<h3>Student Results</h3>" +
+            "Average: " + student.average + "%<br><br>" +
+            "Final Grade: " + student.grade + "<br><br>" +
+            "GPA: " + student.gpa + "<br><br>" +
+            "Performance: " + student.result;
     } else {
-        grade = "F";
-        gpa = 0.0;
+        alert("Student not found!");
     }
-
-    document.getElementById("average").textContent = average.toFixed(2);
-    document.getElementById("grade").textContent = grade;
-    document.getElementById("gpa").textContent = gpa.toFixed(1);
 }
-// LOGOUT
-function logout() {
-    document.getElementById("dashboard").style.display = "none";
-    document.getElementById("loginPage").style.display = "block";
-    document.getElementById("name").value = "";
-}
-
