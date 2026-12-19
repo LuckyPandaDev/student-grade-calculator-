@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html>
 <head>
     <title>Student Grade Calculator</title>
@@ -14,7 +13,7 @@
     </div>
     </body>
     </html>
-    
+//LOGIN
 function login() {
     let name = document.getElementById("name").value.trim();
 
@@ -29,7 +28,7 @@ function login() {
 
     calculate();
 }
-
+// CALCULATE RESULTS
 function calculate() {
     let inputs = document.querySelectorAll(".score");
     let scores = [];
@@ -71,7 +70,7 @@ function calculate() {
     document.getElementById("grade").textContent = grade;
     document.getElementById("gpa").textContent = gpa.toFixed(1);
 }
-
+// LOGOUT
 function logout() {
     document.getElementById("dashboard").style.display = "none";
     document.getElementById("loginPage").style.display = "block";
